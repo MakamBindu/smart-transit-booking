@@ -1,0 +1,124 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 100% 97%;
+    --foreground: 30 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 32 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 100% 95%;
+    --secondary-foreground: 28 73% 32%;
+
+    --muted: 38 50% 95%;
+    --muted-foreground: 30 10% 40%;
+
+    --accent: 12 95% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 90%;
+    --input: 30 30% 90%;
+    --ring: 30 59% 45%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 40 100% 98%;
+    --sidebar-foreground: 30 10% 30%;
+    --sidebar-primary: 30 20% 15%;
+    --sidebar-primary-foreground: 40 100% 98%;
+    --sidebar-accent: 40 100% 95%;
+    --sidebar-accent-foreground: 30 20% 15%;
+    --sidebar-border: 35 30% 90%;
+    --sidebar-ring: 32 95% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Custom component classes */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-amber-100 shadow-md rounded-2xl;
+  }
+
+  .premium-card {
+    @apply bg-gradient-to-b from-amber-50 to-orange-50 backdrop-blur-sm border border-amber-100 shadow-md rounded-2xl;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20;
+  }
+
+  .nav-link {
+    @apply relative px-3 py-2 text-amber-800 hover:text-amber-950 transition-colors after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-amber-500 after:origin-bottom-left after:transition-transform after:duration-300 hover:after:scale-x-100;
+  }
+
+  .nav-link-active {
+    @apply text-amber-900 after:scale-x-100;
+  }
+  
+  .feature-card {
+    @apply relative overflow-hidden rounded-2xl p-6 border border-amber-100 bg-gradient-to-br from-amber-50 to-orange-50 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+  }
+
+  .ticket-card {
+    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 backdrop-blur-sm border border-amber-100 shadow-md;
+  }
+  
+  .ticket-perforation {
+    @apply absolute top-0 right-[25%] bottom-0 border-l border-dashed border-amber-300;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-amber-900 border border-amber-200 hover:bg-amber-50 transition-all duration-300 shadow-sm hover:shadow-md;
+  }
+
+  /* Back button specific style */
+  .back-button {
+    @apply flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/80 border border-amber-200 text-amber-800 hover:bg-amber-50 transition-colors text-sm;
+  }
+
+  /* Animation utilities */
+  .animated-enter {
+    animation: fadeScale 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeScale {
+    0% {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
